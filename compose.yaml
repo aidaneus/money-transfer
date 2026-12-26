@@ -1,0 +1,15 @@
+services:
+  backend:
+    build: .
+    ports:
+      - "127.0.0.1:5500:5500"
+    volumes:
+      - ./logs:/app/logs
+  front:
+    image: nginx:alpine
+    ports:
+      - "127.0.0.1:3000:80"
+    volumes:
+      - ./front:/usr/share/nginx/html:ro
+    depends_on:
+      - backend
